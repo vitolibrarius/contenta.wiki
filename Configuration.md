@@ -4,6 +4,9 @@ Example content.ini
 
 	[Internet]
 	appname=Contenta
+
+	; these values need to match the name used in the root .htaccess file and the apache config,
+	; otherwise the rewriting rules will not work
 	web_dir=contenta
 	web_url=http://localhost/contenta
 
