@@ -18,14 +18,14 @@ Storing all content on the filesystem seems pretty straight forward, but also ha
 
 breaking the file down we have
 
-Series: **Green Lantern: New Guardians**
-Issue:  **006**
-Year:   **2012**
+    Series: Green Lantern: New Guardians
+    Issue:  006
+    Year:   2012
 
 Query [ComicVine][guardians] and we also have
 
-Publisher: **DC Comics**
-Issue Name: **Rage of Angels**
+    Publisher: DC Comics
+    Issue Name: Rage of Angels
 
 ### Initial Design
 
@@ -67,7 +67,7 @@ All this is based on the presumption the user will interact with the media datab
 Well obviously `id` values are only unique for the table they are used, so lets also use that for buckets.  Next the value for the issue is getting high.  Assuming there are actually 6397 issue artifacts, that means 6397 directories, which is starting to get to a level that could be a problem.  What about adding a hash of the `id` to create a partion bucket.  If we convert the `id` to hex then we get `18fd`.  Which is helpful, but lets limit our hash buckets to 256 (buckets 00 -> FF) by modulo with 256.  Using these 256 buckets, each bucket will slowly fill in the order of ```Num Items / 256```.  So for 10,000 items, each bucket will have a maximum of 39 sub-items.  To get 256 sub-items, we need ```256 * 256 = 65,536```, but the buckets won't really be an issue until the sub-items start hitting the multiple thousands.  So for 4,096 sub-items, we need a total of ```256 * 4096 = 1,048,576```  That's a lot of comics.
 
 | id | Hex | id % 256 | Hex(id % 256)|Hash|Sample Path|
-|--:|:-:|--:|:-:|---|
+|--:|:-:|--:|:-:|---|---|
 |1|1|1|01|`/01/1/` |`publisher/01/1/` |
 |568|238|58|3a|`/3a/568/` |`series/3a/568/` |
 |1135|46f|115|73|`/73/1135/` |`character/73/1135/` |
