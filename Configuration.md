@@ -10,6 +10,12 @@ Example content.ini
 	web_dir=contenta
 	web_url=http://localhost/contenta
 
+	[General]
+	; path to the command line php installation to execute daemon scripts.  This is especially useful if the default php
+	; is lacking features like image processing.  This may be easier than trying to change the default path for apache
+	; users who are not permitted shell access (like 'http' or '_www')
+	php_cmd=/usr/local/bin/php
+
 	[Repository]
 	; repository path should always be an absolute path, and ensure the
 	; user running the apache process (usually 'http', '_www') has read/write persmission
