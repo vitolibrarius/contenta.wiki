@@ -46,4 +46,6 @@ and finally ask apache to test your changes and then reload the configuration.  
 	Syntax OK
 	bash-3.2# apachectl -k restart
 
-Now Contenta should be available on your computer at http://localhost/contenta
+Now Contenta should be available on your computer at [http://localhost/contenta][localhost]
+
+[localhost]: http://localhost/contenta
