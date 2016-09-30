@@ -1,3 +1,5 @@
+![alt Contenta][logo]
+
 # contenta
 ## 'Things Contained'
 
